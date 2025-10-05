@@ -1,0 +1,39 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id         Int       @id @default(autoincrement())
+  email      String    @unique
+  password   String
+  name       String?
+  role       String    @default("USER")
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  usages     Usage[]
+  emotions   Emotion[]
+}
+
+model Usage {
+  id         Int       @id @default(autoincrement())
+  userId     Int
+  user       User      @relation(fields: [userId], references: [id])
+  date       DateTime
+  duration   Int       // minutos
+  context    String
+  createdAt  DateTime  @default(now())
+}
+
+model Emotion {
+  id         Int       @id @default(autoincrement())
+  userId     Int
+  user       User      @relation(fields: [userId], references: [id])
+  date       DateTime
+  emotion    String
+  comment    String?
+  createdAt  DateTime  @default(now())
+}
